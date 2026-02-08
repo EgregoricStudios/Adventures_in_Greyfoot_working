@@ -1,0 +1,93 @@
+[gd_scene load_steps=6 format=3 uid="uid://bh0nmcn030eul"]
+
+[ext_resource type="Script" uid="uid://hdu8m8hddwb0" path="res://scripts/projectiles/testbullet.gd" id="1_apjbl"]
+[ext_resource type="Texture2D" uid="uid://cpx5axglux0ac" path="res://sprites/projectiles/arrows.png" id="2_kdusf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2163"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uvsoi"]
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_tdn4g"]
+
+[node name="Node3D" type="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_apjbl")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -1.03203e-07, 2.36101)
+visible = false
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 0, 0, 0)
+visible = false
+shape = SubResource("BoxShape3D_o2163")
+
+[node name="RayCast3D" type="RayCast3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.35904, 0)
+visible = false
+target_position = Vector3(0, -2, 0)
+collision_mask = 5
+collide_with_areas = true
+
+[node name="minipick" type="Node3D" parent="."]
+transform = Transform3D(0.555, 0, 0, 0, 0.555, 0, 0, 0, 0.555, 0, -1.03203e-07, 2.36101)
+visible = false
+
+[node name="minipickr" type="Area3D" parent="minipick"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="minipick/minipickr"]
+transform = Transform3D(1.655, 0, 0, 0, 1.655, 0, 0, 0, 1.655, 0, 0, 0)
+shape = SubResource("BoxShape3D_uvsoi")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -6.248e-08, 1.42938)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_kdusf")
+region_enabled = true
+region_rect = Rect2(20, 3, 7, 45)
+
+[node name="Sprite3D2" type="Sprite3D" parent="Sprite3D"]
+transform = Transform3D(-4.37114e-08, 1.06581e-14, -1, -1.06581e-14, 1, 7.10543e-15, 1, 7.10543e-15, -4.37114e-08, 0, 0, 0)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_kdusf")
+region_enabled = true
+region_rect = Rect2(39, 3, 7, 45)
+
+[node name="Sprite3D3" type="Sprite3D" parent="Sprite3D"]
+transform = Transform3D(0.990232, -0.139432, -6.09478e-09, 0, -4.37114e-08, 1, -0.139432, -0.990232, -4.32844e-08, 0, 0.819835, 7.05182e-15)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_kdusf")
+region_enabled = true
+region_rect = Rect2(30, 17, 7, 7)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Timer2" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[node name="temp" type="CollisionShape3D" parent="."]
+shape = SubResource("SeparationRayShape3D_tdn4g")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="minipick/minipickr" to="." method="_on_minipickr_body_entered"]
+[connection signal="body_entered" from="minipick/minipickr" to="minipick" method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

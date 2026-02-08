@@ -1,0 +1,168 @@
+[gd_scene load_steps=20 format=3 uid="uid://cxwpprwrajuix"]
+
+[ext_resource type="Script" uid="uid://bu5ah4es6uu5g" path="res://scripts/projectiles/magicbolt.gd" id="1_vlnod"]
+[ext_resource type="Texture2D" uid="uid://5xkpsx7y75ac" path="res://sprites/projectiles/magicbase.png" id="2_rpqgq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2163"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iybl1"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(0, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5cch"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(17, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs6tw"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(34, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yl26h"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(51, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa04g"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(68, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptxpe"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(85, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmg8l"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(102, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cn7qu"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(119, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vw3ys"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(0, 17, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtrey"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(17, 17, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1d2h"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(34, 17, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gm6n5"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(51, 17, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3iq0"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(68, 17, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jbc8"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(85, 17, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u06dw"]
+atlas = ExtResource("2_rpqgq")
+region = Rect2(136, 17, 17, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h3hdp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iybl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5cch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vs6tw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yl26h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sa04g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptxpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmg8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cn7qu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vw3ys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtrey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1d2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gm6n5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3iq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jbc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u06dw")
+}],
+"loop": false,
+"name": &"splat",
+"speed": 15.0
+}]
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+script = ExtResource("1_vlnod")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -1.03203e-07, 2.36101)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 0, -0.976687, 0)
+shape = SubResource("BoxShape3D_o2163")
+
+[node name="RayCast3D" type="RayCast3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.35904, 0)
+target_position = Vector3(0, -2, 0)
+collision_mask = 5
+collide_with_areas = true
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -4.53181e-08, 1.03676)
+modulate = Color(0.521569, 1, 1, 1)
+pixel_size = 0.038
+billboard = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_h3hdp")
+frame_progress = 0.786828
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Timer2" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite3D" to="." method="_on_animated_sprite_3d_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

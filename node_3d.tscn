@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://b5ska4dfyfaiq"]
+
+[sub_resource type="Environment" id="Environment_641po"]
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 1.6
+ssr_max_steps = 1
+ssr_fade_in = 352.881
+ssr_depth_tolerance = 128.0
+ssao_radius = 4.15
+ssao_intensity = 0.45
+ssao_power = 0.955921
+sdfgi_bounce_feedback = 0.0
+sdfgi_y_scale = 2
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.0659778, 0.997821, 0, -0.997821, 0.0659778, -15.3343, 29.0934, 1.95542)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_641po")

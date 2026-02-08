@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://d4d08nilqwghw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_02rhx"]
+size = Vector3(1.24, 0.71, 1.24)
+
+[node name="hurtstickdetect" type="Node3D"]
+
+[node name="hurtstick_area_3d2" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="hurtstickhurtbox" type="CollisionShape3D" parent="hurtstick_area_3d2"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, -0.907598)
+shape = SubResource("BoxShape3D_02rhx")

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://d05rsd6d3a3b8"]
+
+[ext_resource type="Texture2D" uid="uid://dmf2jx8dccott" path="res://textures/ui/paperfeel512.png" id="1_m2y0p"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(342, -159)
+scale = Vector2(3, 3)
+texture = ExtResource("1_m2y0p")

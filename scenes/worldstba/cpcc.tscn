@@ -1,0 +1,217 @@
+[gd_scene load_steps=26 format=3 uid="uid://dhrjo4wc3l8d4"]
+
+[ext_resource type="Texture2D" uid="uid://dmf2jx8dccott" path="res://textures/ui/paperfeel512.png" id="1_q4wlj"]
+[ext_resource type="FontFile" uid="uid://djxk4jkjy86w8" path="res://fonts/greyfontwip.png" id="2_yy2a5"]
+[ext_resource type="Shader" uid="uid://cwta675lffen8" path="res://scripts/shaders/new_shader.tres" id="4_tby6b"]
+[ext_resource type="Texture2D" path="res://sprites/characters/CPCPLACEHOLDER.png" id="5_w23td"]
+[ext_resource type="Script" uid="uid://bh03nm57l2m2" path="res://scripts/buttons/charactergenerationtestfirstcolorbutton.gd" id="5_ytphb"]
+
+[sub_resource type="Theme" id="Theme_ydykb"]
+default_base_scale = 0.33
+default_font = ExtResource("2_yy2a5")
+default_font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0wwtn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yhi43"]
+shader = ExtResource("4_tby6b")
+shader_parameter/first_color = Color(0, 1, 1, 1)
+shader_parameter/first_replace_color = Color(1, 1, 1, 1)
+shader_parameter/first_color_threshold = 0.058
+shader_parameter/second_color = Color(0, 0, 0, 1)
+shader_parameter/second_replace_color = Color(0, 0, 0, 1)
+shader_parameter/second_color_threshold = 0.0
+shader_parameter/third_color = Color(0, 0, 0, 1)
+shader_parameter/third_replace_color = Color(0, 0, 0, 1)
+shader_parameter/third_color_threshold = 0.0
+shader_parameter/fourth_color = Color(0, 0, 0, 1)
+shader_parameter/fourth_replace_color = Color(0, 0, 0, 1)
+shader_parameter/fourth_color_threshold = 0.0
+shader_parameter/fifth_color = Color(0, 0, 0, 1)
+shader_parameter/fifth_replace_color = Color(0, 0, 0, 1)
+shader_parameter/fifth_color_threshold = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2254"]
+atlas = ExtResource("5_w23td")
+region = Rect2(0, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8b2nt"]
+atlas = ExtResource("5_w23td")
+region = Rect2(11, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_biick"]
+atlas = ExtResource("5_w23td")
+region = Rect2(22, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3swp"]
+atlas = ExtResource("5_w23td")
+region = Rect2(33, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmowg"]
+atlas = ExtResource("5_w23td")
+region = Rect2(0, 11, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ph0ts"]
+atlas = ExtResource("5_w23td")
+region = Rect2(11, 11, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qenh1"]
+atlas = ExtResource("5_w23td")
+region = Rect2(22, 11, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_df4tm"]
+atlas = ExtResource("5_w23td")
+region = Rect2(33, 11, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpxr5"]
+atlas = ExtResource("5_w23td")
+region = Rect2(0, 22, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r77b0"]
+atlas = ExtResource("5_w23td")
+region = Rect2(11, 22, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpgbf"]
+atlas = ExtResource("5_w23td")
+region = Rect2(22, 22, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byjqe"]
+atlas = ExtResource("5_w23td")
+region = Rect2(33, 22, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7mpo"]
+atlas = ExtResource("5_w23td")
+region = Rect2(0, 33, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xew1j"]
+atlas = ExtResource("5_w23td")
+region = Rect2(11, 33, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekpd3"]
+atlas = ExtResource("5_w23td")
+region = Rect2(22, 33, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m17iw"]
+atlas = ExtResource("5_w23td")
+region = Rect2(33, 33, 11, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gd2ln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2254")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8b2nt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_biick")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3swp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmowg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ph0ts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qenh1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_df4tm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpxr5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r77b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpgbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byjqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7mpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xew1j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekpd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m17iw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CPCC" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Paperfeel512" type="Sprite2D" parent="CanvasLayer"]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(342, -159)
+scale = Vector2(3, 3)
+texture = ExtResource("1_q4wlj")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+texture_filter = 1
+texture_repeat = 1
+offset_right = 2240.0
+offset_bottom = 201.0
+scale = Vector2(0.51, 0.51)
+theme = SubResource("Theme_ydykb")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0wwtn")
+text = "Character Creation V.0.0"
+
+[node name="Head" type="AnimatedSprite2D" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_yhi43")
+position = Vector2(502, 248)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gd2ln")
+frame_progress = 0.554621
+
+[node name="Torso" type="AnimatedSprite2D" parent="CanvasLayer"]
+position = Vector2(498, 303)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gd2ln")
+frame_progress = 0.866406
+
+[node name="Tail" type="AnimatedSprite2D" parent="CanvasLayer"]
+position = Vector2(537, 347)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gd2ln")
+frame_progress = 0.0376726
+
+[node name="Specialbits" type="AnimatedSprite2D" parent="CanvasLayer"]
+position = Vector2(493, 380)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gd2ln")
+frame_progress = 0.103761
+
+[node name="Feet" type="AnimatedSprite2D" parent="CanvasLayer"]
+position = Vector2(508, 445)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gd2ln")
+frame_progress = 0.220311
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+offset_left = 587.0
+offset_top = 249.0
+offset_right = 595.0
+offset_bottom = 257.0
+text = "Change custcol 1
+"
+script = ExtResource("5_ytphb")

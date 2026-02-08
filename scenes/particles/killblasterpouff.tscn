@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://ub1u65s0qs5m"]
+
+[ext_resource type="Texture2D" uid="uid://bdwvv5n235t5r" path="res://sprites/environment/torchlive1.png" id="3_wihyw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxmqv"]
+region = Rect2(567, 138, 81, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fcqv"]
+atlas = ExtResource("3_wihyw")
+region = Rect2(40, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aycj8"]
+atlas = ExtResource("3_wihyw")
+region = Rect2(55, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsu2l"]
+atlas = ExtResource("3_wihyw")
+region = Rect2(95, 0, 5, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wi6ok"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxmqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fcqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aycj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsu2l")
+}],
+"loop": false,
+"name": &"pouff",
+"speed": 9.0
+}]
+
+[node name="killblasterpouff" type="Node3D"]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+pixel_size = 0.0317
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_wi6ok")
+animation = &"pouff"
+frame = 3
+frame_progress = 1.0
+
+[connection signal="animation_finished" from="AnimatedSprite3D" to="." method="_on_animated_sprite_3d_animation_finished"]

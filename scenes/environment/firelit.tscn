@@ -1,0 +1,316 @@
+[gd_scene load_steps=38 format=3 uid="uid://djhhhcsnxyfon"]
+
+[ext_resource type="Shape3D" uid="uid://cnrvh4af02c5f" path="res://models/environment/firepit.shape" id="1_tsx8c"]
+[ext_resource type="Texture2D" uid="uid://bar84h0xwxk5w" path="res://textures/environment/stoneraw.jpg" id="2_kb10f"]
+[ext_resource type="ArrayMesh" uid="uid://cxbxbyux6wmam" path="res://models/environment/firepit.mesh" id="3_kef0b"]
+[ext_resource type="Texture2D" uid="uid://bwtymiawgdul5" path="res://textures/environment/water.png" id="4_3mbg8"]
+[ext_resource type="Script" uid="uid://bduhrjp4lvb8t" path="res://scripts/environment/torchlight.gd" id="5_3h3vj"]
+[ext_resource type="ArrayMesh" uid="uid://gyf2rmb0yup8" path="res://models/environment/campfire.mesh" id="5_j1i56"]
+[ext_resource type="Script" uid="uid://bbigqa3qcef7w" path="res://scenes/environment/firevontrol.gd" id="7_n65rp"]
+[ext_resource type="Texture2D" uid="uid://pvbw8f15s366" path="res://textures/environment/woodgrain.jpg" id="7_rq5qj"]
+[ext_resource type="Texture2D" uid="uid://b1awrk8abyw2q" path="res://sprites/environment/flamesmall.png" id="8_00tn0"]
+[ext_resource type="Script" uid="uid://bscw62phuoefv" path="res://scripts/environment/torchflsprplay.gd" id="9_xcqhe"]
+[ext_resource type="Script" uid="uid://bomjgxyj8fpni" path="res://scripts/environment/timerfiretool.gd" id="10_5g7vh"]
+[ext_resource type="Texture2D" uid="uid://dd1sy15lteor7" path="res://textures/environment/metall.jpg" id="13_djs3l"]
+[ext_resource type="Texture2D" uid="uid://q14a8c2ija6w" path="res://textures/environment/stonesmoov.jpg" id="14_8sdsp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p75va"]
+albedo_color = Color(0.699041, 0.663669, 0.684185, 1)
+albedo_texture = ExtResource("2_kb10f")
+uv1_scale = Vector3(0.065, 0.065, 0.065)
+uv1_offset = Vector3(0.475, 1.215, -0.115)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.295322
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pck7t"]
+albedo_color = Color(0.408329, 0.408329, 0.408329, 1)
+albedo_texture = ExtResource("2_kb10f")
+uv1_scale = Vector3(0.065, 0.065, 0.065)
+uv1_offset = Vector3(0.475, 1.215, -0.115)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.295322
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_okoq0"]
+albedo_texture = ExtResource("7_rq5qj")
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xfv31"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.6
+radial_segments = 8
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfxum"]
+atlas = ExtResource("8_00tn0")
+region = Rect2(80, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x4y2"]
+atlas = ExtResource("8_00tn0")
+region = Rect2(96, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqtu1"]
+atlas = ExtResource("8_00tn0")
+region = Rect2(112, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ulrm"]
+atlas = ExtResource("8_00tn0")
+region = Rect2(0, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0001"]
+atlas = ExtResource("8_00tn0")
+region = Rect2(16, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_888d5"]
+atlas = ExtResource("8_00tn0")
+region = Rect2(32, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlwxc"]
+atlas = ExtResource("8_00tn0")
+region = Rect2(48, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lmo7"]
+atlas = ExtResource("8_00tn0")
+region = Rect2(64, 0, 16, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u2ndl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfxum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6x4y2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqtu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ulrm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0001")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_888d5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlwxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lmo7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_soa2h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_888d5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlwxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lmo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfxum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6x4y2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqtu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ulrm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0001")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f1b8w"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.670588)
+albedo_texture = ExtResource("4_3mbg8")
+emission_enabled = true
+emission = Color(1, 0.486275, 0, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvkno"]
+albedo_texture = ExtResource("13_djs3l")
+uv1_scale = Vector3(0.514, 0.629, 3.296)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_7rffl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vp0ll"]
+albedo_color = Color(0.895668, 0.290742, 0.294098, 1)
+albedo_texture = ExtResource("2_kb10f")
+uv1_scale = Vector3(3.065, 3.065, 3.065)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h6wjv"]
+radius = 0.09
+height = 0.225
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cv3le"]
+albedo_color = Color(0.184405, 0.0211981, 0.0249351, 1)
+albedo_texture = ExtResource("2_kb10f")
+uv1_scale = Vector3(3.065, 3.065, 3.065)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n8a4i"]
+albedo_color = Color(1, 1, 0.933333, 1)
+albedo_texture = ExtResource("14_8sdsp")
+uv1_scale = Vector3(0.945, 0.945, 0.945)
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ffxj6"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.1
+radial_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hv2dj"]
+albedo_color = Color(1, 1, 0.933333, 1)
+albedo_texture = ExtResource("14_8sdsp")
+uv1_scale = Vector3(0.945, 0.945, 0.945)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_pnggd"]
+radius = 0.02
+height = 0.025
+radial_segments = 4
+rings = 1
+
+[node name="FIREPITLIT" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.5, 0)
+shape = ExtResource("1_tsx8c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+material_override = SubResource("StandardMaterial3D_p75va")
+mesh = ExtResource("3_kef0b")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="CollisionShape3D"]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0.0144348)
+material_override = SubResource("StandardMaterial3D_pck7t")
+mesh = ExtResource("3_kef0b")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="CollisionShape3D"]
+transform = Transform3D(0.707107, 0.683013, -0.183013, -0.707107, 0.683013, -0.183013, 0, 0.258819, 0.965926, 0.156238, 0.156238, 0.293729)
+material_override = SubResource("StandardMaterial3D_okoq0")
+mesh = SubResource("CylinderMesh_xfv31")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0125855, -0.00858667, 0.550107)
+light_color = Color(1, 1, 0.92549, 1)
+light_energy = 0.99
+light_specular = 0.0
+shadow_enabled = true
+script = ExtResource("5_3h3vj")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="CollisionShape3D/OmniLight3D"]
+transform = Transform3D(1.07, 0, 0, 0, 1.26, 0, 0, 0, 1.07, -0.0125855, 0.00838634, 0.0925304)
+layers = 512
+cast_shadow = 0
+modulate = Color(0.996296, 0.940084, 0.697985, 0.729412)
+pixel_size = 0.0505
+billboard = 2
+alpha_cut = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_u2ndl")
+frame_progress = 0.458602
+script = ExtResource("9_xcqhe")
+
+[node name="AnimatedSprite3D2" type="AnimatedSprite3D" parent="CollisionShape3D"]
+transform = Transform3D(1.07, 0, 0, 0, 1.26, 0, 0, 0, 1.07, 0.290365, 0.275803, 0.674657)
+layers = 512
+cast_shadow = 0
+gi_mode = 0
+flip_h = true
+modulate = Color(0.996296, 0.940084, 0.697985, 0.729412)
+pixel_size = 0.0375
+billboard = 2
+alpha_cut = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_soa2h")
+frame_progress = 0.707577
+script = ExtResource("9_xcqhe")
+
+[node name="Node3D" type="Node3D" parent="CollisionShape3D"]
+transform = Transform3D(1.08337e-05, -1, -3.60871e-06, -1, -1.08337e-05, 1.08161e-05, -1.08161e-05, 3.60859e-06, -1, 0, 1.77636e-15, 0.191049)
+script = ExtResource("7_n65rp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="CollisionShape3D/Node3D"]
+transform = Transform3D(0.0135437, -1.00001, 0.000455375, -1.00001, -0.0135451, -0.00248474, 0.00249078, -0.000421691, -1.00001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_f1b8w")
+mesh = ExtResource("5_j1i56")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="CollisionShape3D"]
+transform = Transform3D(-0.237953, 0.968744, 0.0701051, -0.94506, -0.214269, -0.246882, -0.224144, -0.125, 0.966507, 0.0726728, -0.175651, 0.215013)
+material_override = SubResource("StandardMaterial3D_okoq0")
+mesh = SubResource("CylinderMesh_xfv31")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="CollisionShape3D"]
+transform = Transform3D(-0.189317, 0.24902, -0.949815, -0.981731, -0.0667844, 0.178169, -0.0190651, 0.966193, 0.257114, 0.105601, 0.263905, 0.206156)
+material_override = SubResource("StandardMaterial3D_okoq0")
+mesh = SubResource("CylinderMesh_xfv31")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="CollisionShape3D"]
+transform = Transform3D(-1.20088, -0.0159123, 0.0897089, 0.0303113, -0.659742, 0.0139069, 0.0948484, 0.00937138, 1.13136, -0.110495, 0.115868, 0.185535)
+material_override = SubResource("StandardMaterial3D_okoq0")
+mesh = SubResource("CylinderMesh_xfv31")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.333
+script = ExtResource("10_5g7vh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0481619, 0, 0.322381, 0, 0.05, 0, -0.0134325, 0, 1.15589, -0.339973, 1.00387, -0.118975)
+material_override = SubResource("StandardMaterial3D_bvkno")
+mesh = SubResource("BoxMesh_7rffl")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.951739, -0.306908, 9.31323e-10, 0.0251156, 0.0778847, 0.996646, -0.305879, -0.948547, 0.0818341, -0.253122, 1.0104, 0.177627)
+material_override = SubResource("StandardMaterial3D_vp0ll")
+mesh = SubResource("CapsuleMesh_h6wjv")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.908911, -0.293097, -9.21201e-11, 0.0239853, 0.0743797, 0.951797, -0.292114, -0.905862, 0.0781513, -0.247913, 1.01054, 0.175953)
+material_override = SubResource("StandardMaterial3D_cv3le")
+mesh = SubResource("CapsuleMesh_h6wjv")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.948357, -0.317205, 0, 0.157686, 0.471438, 0.867687, -0.275235, -0.822877, 0.49711, -0.312381, 1.05202, 0.0948786)
+material_override = SubResource("StandardMaterial3D_n8a4i")
+mesh = SubResource("CylinderMesh_ffxj6")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.948357, -0.317205, 0, 0.157686, 0.471438, 0.867687, -0.275235, -0.822877, 0.49711, -0.328236, 1.07558, 0.0537499)
+material_override = SubResource("StandardMaterial3D_hv2dj")
+mesh = SubResource("SphereMesh_pnggd")
+
+[connection signal="timeout" from="Timer" to="CollisionShape3D/Node3D" method="_on_timer_timeout"]

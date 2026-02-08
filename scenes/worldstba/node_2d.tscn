@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://7y3u47yw2xq2"]
+
+[ext_resource type="Texture2D" uid="uid://dmf2jx8dccott" path="res://textures/ui/paperfeel512.png" id="1_nrvcq"]
+[ext_resource type="Script" uid="uid://bv2s2uag70lco" path="res://scenes/worldstba/faketbamenu.gd" id="2_4r325"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(342, -159)
+scale = Vector2(3, 3)
+texture = ExtResource("1_nrvcq")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("2_4r325")
+
+[node name="Button" type="Button" parent="CanvasLayer/Label"]
+layout_mode = 0
+offset_left = -32.0
+offset_top = -55.0
+offset_right = 39.0
+offset_bottom = -24.0
+text = "pushme"
+
+[connection signal="pressed" from="CanvasLayer/Label/Button" to="CanvasLayer/Label" method="_on_button_pressed"]

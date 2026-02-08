@@ -1,0 +1,70 @@
+[gd_resource type="Shader" format=3 uid="uid://cwta675lffen8"]
+
+[resource]
+code = "shader_type canvas_item;
+
+
+//
+//void fragment(){
+  //COLOR = vec4(0.4, 0.6, 0.9, 1.0);
+//}
+
+
+//First
+uniform vec4 first_color : source_color;
+uniform vec4 first_replace_color : source_color;
+uniform float first_color_threshold : hint_range(0.0, 1.0, 0.001);
+
+
+//second
+uniform vec4 second_color : source_color;
+uniform vec4 second_replace_color : source_color;
+uniform float second_color_threshold : hint_range(0.0, 1.0, 0.001);
+
+
+//third
+uniform vec4 third_color : source_color;
+uniform vec4 third_replace_color : source_color;
+uniform float third_color_threshold : hint_range(0.0, 1.0, 0.001);
+
+
+//fourth
+uniform vec4 fourth_color : source_color;
+uniform vec4 fourth_replace_color : source_color;
+uniform float fourth_color_threshold : hint_range(0.0, 1.0, 0.001);
+
+
+//fifth
+uniform vec4 fifth_color : source_color;
+uniform vec4 fifth_replace_color : source_color;
+uniform float fifth_color_threshold : hint_range(0.0, 1.0, 0.001);
+
+void fragment() {
+	vec4 tex_color = texture(TEXTURE, UV);
+	
+	
+	
+	float first_distance = length(tex_color.rgb - first_color.rgb);
+	float second_distance = length(tex_color.rgb - second_color.rgb);
+	float third_distance = length(tex_color.rgb - third_color.rgb);
+	float fourth_distance = length(tex_color.rgb - fourth_color.rgb);
+	float fifth_distance = length(tex_color.rgb - fifth_color.rgb);
+	
+	
+	
+	if(first_distance < first_color_threshold){
+		tex_color = first_replace_color;
+	}else if(second_distance < second_color_threshold){
+		tex_color = second_replace_color;
+	}else if(third_distance < third_color_threshold){
+		tex_color = third_replace_color;
+	}else if(fourth_distance < fourth_color_threshold){
+		tex_color = fourth_replace_color;
+	}else if(fifth_distance < fifth_color_threshold){
+		tex_color = fifth_replace_color;
+	}
+	
+	
+	
+	COLOR = tex_color;
+}"

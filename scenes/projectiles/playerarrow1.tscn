@@ -1,0 +1,59 @@
+[gd_scene load_steps=4 format=3 uid="uid://cqxu70vk1j8dw"]
+
+[ext_resource type="Script" uid="uid://dnr80fgwaekls" path="res://scenes/actions/playerarrow1.gd" id="1_1asl0"]
+[ext_resource type="Texture2D" uid="uid://cpx5axglux0ac" path="res://sprites/projectiles/arrows.png" id="2_qn77i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2163"]
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+script = ExtResource("1_1asl0")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -1.03203e-07, 2.36101)
+visible = false
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 0, 0, 0)
+visible = false
+shape = SubResource("BoxShape3D_o2163")
+
+[node name="RayCast3D" type="RayCast3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.35904, 0)
+visible = false
+target_position = Vector3(0, -2, 0)
+collision_mask = 5
+collide_with_areas = true
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -6.248e-08, 1.42938)
+visible = false
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qn77i")
+region_enabled = true
+region_rect = Rect2(20, 3, 7, 45)
+
+[node name="Sprite3D2" type="Sprite3D" parent="Sprite3D"]
+transform = Transform3D(-4.37114e-08, 1.06581e-14, -1, -1.06581e-14, 1, 7.10543e-15, 1, 7.10543e-15, -4.37114e-08, 0, 0, 0)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qn77i")
+region_enabled = true
+region_rect = Rect2(39, 3, 7, 45)
+
+[node name="Sprite3D3" type="Sprite3D" parent="Sprite3D"]
+transform = Transform3D(0.990232, -0.139432, -6.09478e-09, 0, -4.37114e-08, 1, -0.139432, -0.990232, -4.32844e-08, 0, 0.819835, 7.05182e-15)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_qn77i")
+region_enabled = true
+region_rect = Rect2(30, 17, 7, 7)
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

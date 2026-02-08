@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://djxk4jkjy86w8"
+path="res://.godot/imported/greyfontwip.png-fb8105123ba1ea78f9a50d72c073d77d.fontdata"
+
+[deps]
+
+source_file="res://fonts/greyfontwip.png"
+dest_files=["res://.godot/imported/greyfontwip.png-fb8105123ba1ea78f9a50d72c073d77d.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("0-127")
+kerning_pairs=PackedStringArray()
+columns=16
+rows=8
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(4, 4, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=0

@@ -1,0 +1,495 @@
+[gd_scene load_steps=43 format=3 uid="uid://refhfh1i3xsn"]
+
+[ext_resource type="PackedScene" uid="uid://d4d08nilqwghw" path="res://scenes/actions/hurtstickdetect.tscn" id="3_ao5l7"]
+
+[sub_resource type="Resource" id="Resource_50f45"]
+metadata/__load_path__ = "res://player_yelli.gd"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vaw33"]
+height = 1.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_chh52"]
+height = 1.75
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w3rwh"]
+
+[sub_resource type="Resource" id="Resource_q6akr"]
+metadata/__load_path__ = "res://head_yelli.gd"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i7vdr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fl0ne"]
+size = Vector3(1.24, 0.71, 1.24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15b5e"]
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ond71"]
+region = Rect2(256, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1l0p"]
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r4pk7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15b5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ond71")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1l0p")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu5m5"]
+region = Rect2(0, 144, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lgh5"]
+region = Rect2(192, 144, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnung"]
+region = Rect2(384, 144, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad6nx"]
+region = Rect2(576, 144, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kad4d"]
+region = Rect2(768, 144, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbbbn"]
+region = Rect2(0, 288, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_680py"]
+region = Rect2(320, 0, 160, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi6dy"]
+region = Rect2(0, 0, 192, 144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qfs57"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu5m5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lgh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnung")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ad6nx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kad4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbbbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_680py")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi6dy")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frwfx"]
+region = Rect2(192, 288, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ipek"]
+region = Rect2(384, 288, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us6vm"]
+region = Rect2(576, 288, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjw5t"]
+region = Rect2(768, 288, 192, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixh4w"]
+region = Rect2(960, 288, 192, 144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_voceg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frwfx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ipek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_us6vm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjw5t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixh4w")
+}],
+"loop": false,
+"name": &"recover",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q22o1"]
+region = Rect2(33, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhnkt"]
+region = Rect2(42, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7jxp"]
+region = Rect2(39, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ue70s"]
+region = Rect2(54, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1egwb"]
+region = Rect2(18, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k2rx"]
+region = Rect2(60, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6onme"]
+region = Rect2(198, 114, 6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xgwu"]
+region = Rect2(0, 128, 171, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhdxm"]
+region = Rect2(171, 128, 171, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k26gj"]
+region = Rect2(342, 128, 171, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0tai"]
+region = Rect2(513, 128, 171, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwk62"]
+region = Rect2(684, 128, 171, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhrl0"]
+region = Rect2(0, 0, 171, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7y58t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q22o1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhnkt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7jxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ue70s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1egwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k2rx")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6onme")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xgwu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhdxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k26gj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0tai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwk62")
+}],
+"loop": true,
+"name": &"ooe_attack",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"ooe_attack2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhrl0")
+}],
+"loop": true,
+"name": &"ooe_idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"ooe_idle2",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_w51i1"]
+metadata/__load_path__ = "res://sprts/Crosshairquarter.PNG"
+
+[node name="player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 10
+collision_mask = 3
+script = SubResource("Resource_50f45")
+
+[node name="PlayerCollisionCrouching" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 7.94093e-22, 0, 7.94093e-22, 1, 0, 0, 0, 1, 0, 1.82922, 0)
+shape = SubResource("CapsuleShape3D_vaw33")
+
+[node name="Footbonkscan3d" type="ShapeCast3D" parent="PlayerCollisionCrouching"]
+transform = Transform3D(1, -7.94093e-22, 0, -7.94093e-22, 1, 0, 0, 0, 1, 0, -0.525, 0)
+shape = SubResource("CapsuleShape3D_chh52")
+target_position = Vector3(0, 0, 0)
+collision_mask = 5
+
+[node name="Footbonkscanlong3d" type="ShapeCast3D" parent="PlayerCollisionCrouching"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.465, 0)
+shape = SubResource("CapsuleShape3D_chh52")
+collision_mask = 5
+
+[node name="PlayerCollisionStanding" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, -2.79397e-09, -1.49012e-08, 2.79397e-09, 1, -2.98023e-08, 1.49012e-08, 2.98023e-08, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_w3rwh")
+
+[node name="Headbonkscan" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 1.5, 0)
+visible = false
+target_position = Vector3(0, -1.3, 0)
+collision_mask = 3
+debug_shape_custom_color = Color(1, 0, 0, 1)
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.829, 0)
+script = SubResource("Resource_q6akr")
+
+[node name="HurtknifeScan" type="RayCast3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+target_position = Vector3(0, -1.2, 0)
+collision_mask = 7
+collide_with_areas = true
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+fov = 90.0
+
+[node name="yelldetect" type="Node3D" parent="Head"]
+
+[node name="yell_area_3d" type="Area3D" parent="Head/yelldetect"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/yelldetect/yell_area_3d"]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+shape = SubResource("SphereShape3D_i7vdr")
+
+[node name="hurtsworddetect" parent="Head" instance=ExtResource("3_ao5l7")]
+
+[node name="hurtsword_area_3d" type="Area3D" parent="Head/hurtsworddetect"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="hurtswordhurtbox" type="CollisionShape3D" parent="Head/hurtsworddetect/hurtsword_area_3d"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, -0.907598)
+shape = SubResource("BoxShape3D_fl0ne")
+
+[node name="hurtstickdetect" parent="Head" instance=ExtResource("3_ao5l7")]
+
+[node name="hurtstick_area_3d" type="Area3D" parent="Head/hurtstickdetect"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="hurtstickhurtbox" type="CollisionShape3D" parent="Head/hurtstickdetect/hurtstick_area_3d"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, -0.907598)
+shape = SubResource("BoxShape3D_fl0ne")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Head"]
+
+[node name="Hurtknife" type="Control" parent="Head/CanvasLayer"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+
+[node name="HurtknifeFrames" type="AnimatedSprite2D" parent="Head/CanvasLayer/Hurtknife"]
+visible = false
+position = Vector2(19, -104)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_r4pk7")
+animation = &"idle"
+
+[node name="Hurtknifeshotsound" type="AudioStreamPlayer" parent="Head/CanvasLayer/Hurtknife"]
+
+[node name="Hurtknifehitsound" type="AudioStreamPlayer" parent="Head/CanvasLayer/Hurtknife"]
+
+[node name="Hurtsword" type="Control" parent="Head/CanvasLayer"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+
+[node name="HurtswordFrames" type="AnimatedSprite2D" parent="Head/CanvasLayer/Hurtsword"]
+visible = false
+texture_filter = 1
+position = Vector2(19, -393)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_qfs57")
+animation = &"idle"
+
+[node name="HurtswordRecoverFrames" type="AnimatedSprite2D" parent="Head/CanvasLayer/Hurtsword"]
+visible = false
+texture_filter = 1
+position = Vector2(19, -393)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_voceg")
+animation = &"recover"
+
+[node name="Hurtswordshotsound" type="AudioStreamPlayer" parent="Head/CanvasLayer/Hurtsword"]
+
+[node name="Hurtswordhitsound" type="AudioStreamPlayer" parent="Head/CanvasLayer/Hurtsword"]
+
+[node name="Dragonyell" type="Control" parent="Head/CanvasLayer"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DragonyellFrames" type="AnimatedSprite2D" parent="Head/CanvasLayer/Dragonyell"]
+position = Vector2(27, 5)
+scale = Vector2(23.5, 23.5)
+sprite_frames = SubResource("SpriteFrames_7y58t")
+animation = &"ooe_idle2"
+
+[node name="Crosshair" type="Control" parent="Head/CanvasLayer"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Head/CanvasLayer/Crosshair"]
+light_mask = 0
+texture_filter = 1
+texture = SubResource("Resource_w51i1")
+
+[node name="DeadScreen" type="Control" parent="Head/CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Panel" type="Panel" parent="Head/CanvasLayer/DeadScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 139.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Head/CanvasLayer/DeadScreen/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "You are fucking dead :("
+
+[node name="Button" type="Button" parent="Head/CanvasLayer/DeadScreen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -15.5
+offset_right = 38.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart? "
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 2.3, 0)
+
+[connection signal="playerkill" from="." to="Head" method="_on_player_playerkill"]
+[connection signal="area_entered" from="Head/hurtsworddetect/hurtsword_area_3d" to="Head" method="_on_hurtsword_area_3d_area_entered"]
+[connection signal="area_entered" from="Head/hurtstickdetect/hurtstick_area_3d" to="Head" method="_on_hurtstick_area_3d_area_entered"]
+[connection signal="animation_finished" from="Head/CanvasLayer/Hurtsword/HurtswordFrames" to="Head" method="_on_hurtsword_frames_animation_finished"]

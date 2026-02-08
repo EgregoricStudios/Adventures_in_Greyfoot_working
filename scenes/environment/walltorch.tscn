@@ -1,0 +1,176 @@
+[gd_scene load_steps=25 format=3 uid="uid://lx3wx4p3l73v"]
+
+[ext_resource type="Texture2D" uid="uid://dd1sy15lteor7" path="res://textures/environment/metall.jpg" id="1_k8xeu"]
+[ext_resource type="Texture2D" uid="uid://km4i417ccxic" path="res://textures/environment/woodgrain - Copy.jpg" id="2_1qpi4"]
+[ext_resource type="Script" uid="uid://c0xxh6ltd0jwu" path="res://scripts/environment/torchfiremesh.gd" id="3_m1pdr"]
+[ext_resource type="Script" uid="uid://bduhrjp4lvb8t" path="res://scripts/environment/torchlight.gd" id="4_oaogw"]
+[ext_resource type="Texture2D" uid="uid://b1awrk8abyw2q" path="res://sprites/environment/flamesmall.png" id="5_201a6"]
+[ext_resource type="Script" uid="uid://bscw62phuoefv" path="res://scripts/environment/torchflsprplay.gd" id="6_xnwcj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spb82"]
+albedo_texture = ExtResource("1_k8xeu")
+roughness_texture = ExtResource("1_k8xeu")
+roughness_texture_channel = 3
+normal_scale = -8.1
+rim_tint = 1.0
+uv1_offset = Vector3(1.895, -0.38, -0.44)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_pnwo3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cdpey"]
+albedo_color = Color(0.576471, 0.568627, 0.505882, 1)
+albedo_texture = ExtResource("1_k8xeu")
+roughness_texture = ExtResource("1_k8xeu")
+roughness_texture_channel = 3
+normal_scale = -8.1
+rim_tint = 1.0
+uv1_offset = Vector3(1.895, -0.38, -0.44)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_g8pof"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ms8xo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k7fqi"]
+albedo_texture = ExtResource("2_1qpi4")
+roughness_texture = ExtResource("1_k8xeu")
+roughness_texture_channel = 3
+normal_scale = -8.1
+rim_tint = 1.0
+uv1_offset = Vector3(1.895, -0.38, -0.44)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_r861g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5eipm"]
+emission_enabled = true
+emission = Color(0.992157, 0.435294, 0, 1)
+emission_energy_multiplier = 0.98
+billboard_keep_scale = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_hub0b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ulrm"]
+atlas = ExtResource("5_201a6")
+region = Rect2(0, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0001"]
+atlas = ExtResource("5_201a6")
+region = Rect2(16, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_888d5"]
+atlas = ExtResource("5_201a6")
+region = Rect2(32, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlwxc"]
+atlas = ExtResource("5_201a6")
+region = Rect2(48, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lmo7"]
+atlas = ExtResource("5_201a6")
+region = Rect2(64, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfxum"]
+atlas = ExtResource("5_201a6")
+region = Rect2(80, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x4y2"]
+atlas = ExtResource("5_201a6")
+region = Rect2(96, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqtu1"]
+atlas = ExtResource("5_201a6")
+region = Rect2(112, 0, 16, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fubt2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ulrm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0001")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_888d5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlwxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lmo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfxum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6x4y2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqtu1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="Node3D2" type="Node3D"]
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 0.999999, 0, 0, 0)
+
+[node name="Cellbar78" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.17212e-08, 0.4025, -0.147224, -7.43094e-09, 0.69715, 0.085, 0.17, 5.82251e-08, -6.43538e-09, 0.18472, 0.154879, 1.14956e-07)
+material_override = SubResource("StandardMaterial3D_spb82")
+mesh = SubResource("BoxMesh_pnwo3")
+
+[node name="Cellbar79" type="MeshInstance3D" parent="."]
+transform = Transform3D(-6.89482e-09, 0.615, -0.0866025, -4.37114e-09, 1.06521, 0.05, 0.1, 8.8965e-08, -3.78552e-09, 0.37467, 0.483882, 2.38419e-07)
+material_override = SubResource("StandardMaterial3D_cdpey")
+mesh = SubResource("BoxMesh_g8pof")
+
+[node name="Cellbar80" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.90145e-08, 3.96356e-08, -0.22, -1.90145e-08, 0.655, 1.33127e-08, 0.435, 2.8631e-08, -9.61651e-09, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_spb82")
+mesh = SubResource("BoxMesh_ms8xo")
+
+[node name="Cellbar81" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.03422e-08, 0.095, -0.129904, -6.55671e-09, 0.164545, 0.075, 0.15, 1.37426e-08, -5.67828e-09, 0.670932, 0.997021, 0)
+material_override = SubResource("StandardMaterial3D_k7fqi")
+mesh = SubResource("BoxMesh_r861g")
+
+[node name="Node3D2" type="Node3D" parent="."]
+transform = Transform3D(-0.85079, 0.499984, 0.172199, 0.491199, 0.865986, -0.0994445, -0.19883, -5.60831e-06, -0.982383, 0.670932, 0.997021, 0)
+script = ExtResource("3_m1pdr")
+
+[node name="Node3D" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(0.17, 0, 0, 0, 0.23, 0, 0, 0, 0.17, 6.33299e-10, 0.0178695, 0)
+material_override = SubResource("StandardMaterial3D_5eipm")
+transparency = 0.6
+mesh = SubResource("BoxMesh_hub0b")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.670932, 0.997021, 0)
+light_color = Color(1, 0.713726, 0.145098, 1)
+light_energy = 0.89
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.01
+shadow_blur = 0.0
+script = ExtResource("4_oaogw")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="OmniLight3D"]
+transform = Transform3D(1.07, 0, 0, 0, 1.26, 0, 0, 0, 1.07, 0, 0.310245, 0)
+modulate = Color(0.996296, 0.940084, 0.697985, 0.729412)
+pixel_size = 0.0505
+billboard = 2
+alpha_cut = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_fubt2")
+frame_progress = 0.759148
+script = ExtResource("6_xnwcj")

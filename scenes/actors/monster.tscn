@@ -1,0 +1,188 @@
+[gd_scene load_steps=23 format=3 uid="uid://ir5hmadxugt7"]
+
+[ext_resource type="Script" uid="uid://darm2wrhu7xo1" path="res://scripts/actors/monster.gd" id="1_lauvq"]
+[ext_resource type="Script" uid="uid://vl04s6j2s4k7" path="res://scripts/actors/testmonsterhurt.gd" id="2_82p6i"]
+[ext_resource type="AudioStream" uid="uid://cmv8yml4ffbxs" path="res://sound/voice/placonster_die.wav" id="2_epax7"]
+[ext_resource type="Script" uid="uid://djxltyica4cfq" path="res://scripts/actors/monster head.gd" id="4_7ehkm"]
+[ext_resource type="Script" uid="uid://skt1omd7m5e4" path="res://scripts/actors/eyeline.gd" id="5_2arp5"]
+[ext_resource type="Script" uid="uid://d4bnyi2i7cqcm" path="res://scripts/actors/eyeballs.gd" id="6_f8k76"]
+[ext_resource type="Script" uid="uid://daq2muqtlaunq" path="res://scripts/actors/waistline.gd" id="6_sbflu"]
+[ext_resource type="Texture2D" uid="uid://b4543o8wcefbk" path="res://sprites/characters/wipslime.png" id="8_myssg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rokvm"]
+height = 1.7
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n72qy"]
+atlas = ExtResource("8_myssg")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ing1x"]
+atlas = ExtResource("8_myssg")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyn7k"]
+atlas = ExtResource("8_myssg")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpq7x"]
+atlas = ExtResource("8_myssg")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54ao0"]
+atlas = ExtResource("8_myssg")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dr5r"]
+atlas = ExtResource("8_myssg")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yy6d"]
+atlas = ExtResource("8_myssg")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tu0kv"]
+atlas = ExtResource("8_myssg")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wid1"]
+atlas = ExtResource("8_myssg")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwkpp"]
+atlas = ExtResource("8_myssg")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tf4u"]
+atlas = ExtResource("8_myssg")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0y60w"]
+atlas = ExtResource("8_myssg")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_enqxy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n72qy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ing1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyn7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpq7x")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54ao0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dr5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2yy6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tu0kv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wid1")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwkpp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tf4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0y60w")
+}],
+"loop": false,
+"name": &"death",
+"speed": 4.0
+}]
+
+[node name="Monster" type="CharacterBody3D" groups=["monsters"]]
+collision_layer = 6
+collision_mask = 3
+wall_min_slide_angle = 0.0
+script = ExtResource("1_lauvq")
+move_speed = 4.0
+attack_range = 3.0
+
+[node name="testmonsterhurt" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_82p6i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="testmonsterhurt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.879287, 0)
+shape = SubResource("CapsuleShape3D_rokvm")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.879287, 0)
+shape = SubResource("CapsuleShape3D_rokvm")
+
+[node name="DeathSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56462, 0)
+stream = ExtResource("2_epax7")
+bus = &"SFX"
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.30674, 0)
+script = ExtResource("4_7ehkm")
+
+[node name="Eyeballs" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54796, 0)
+target_position = Vector3(0, 0, -500)
+collision_mask = 3
+collide_with_areas = true
+script = ExtResource("6_f8k76")
+
+[node name="Eyeline" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54796, 0)
+target_position = Vector3(0, 0, -1.5)
+collision_mask = 3
+collide_with_areas = true
+script = ExtResource("5_2arp5")
+
+[node name="Waistline" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.427711, 0)
+target_position = Vector3(0, 0, -1)
+script = ExtResource("6_sbflu")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(0.77, 0, 0, 0, 0.77, 0, 0, 0, 0.77, 0, 1.11271, 0)
+pixel_size = 0.045
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_enqxy")
+animation = &"Walk"
+frame_progress = 0.665944
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 1.28089, 0)
+target_position = Vector3(0, -15, 0)
+collision_mask = 5
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+
+[connection signal="placeholder_dead" from="." to="Node3D" method="_on_character_body_3d_placeholder_dead"]
+[connection signal="animation_finished" from="AnimatedSprite3D" to="Node3D" method="_on_animated_sprite_3d_animation_finished"]
+[connection signal="timeout" from="Timer" to="Eyeballs" method="_on_timer_timeout"]

@@ -1,0 +1,176 @@
+[gd_scene load_steps=13 format=3 uid="uid://c3eib05hruhk8"]
+
+[ext_resource type="Texture2D" uid="uid://dmf2jx8dccott" path="res://textures/ui/paperfeel512.png" id="1_roquw"]
+[ext_resource type="FontFile" uid="uid://djxk4jkjy86w8" path="res://fonts/greyfontwip.png" id="2_56qy7"]
+[ext_resource type="Script" uid="uid://ctygu6yfd7m08" path="res://scripts/text/label.gd" id="2_m52fd"]
+[ext_resource type="Script" uid="uid://4vvweiap4xli" path="res://scripts/buttons/setvar.gd" id="4_k3bfs"]
+[ext_resource type="Script" uid="uid://n4ulf3tgkp43" path="res://scripts/buttons/savevar.gd" id="5_xmqg4"]
+[ext_resource type="Script" uid="uid://6uki44fyj7ya" path="res://scripts/buttons/loadvar.gd" id="6_ijlkx"]
+[ext_resource type="Script" uid="uid://bvotmc31o8tbw" path="res://scripts/buttons/setvar_2.gd" id="7_5hpgo"]
+[ext_resource type="Script" uid="uid://c0hvs2qfkd7t0" path="res://scripts/buttons/check_var.gd" id="8_a8u56"]
+
+[sub_resource type="Theme" id="Theme_ydykb"]
+default_base_scale = 0.33
+default_font = ExtResource("2_56qy7")
+default_font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0wwtn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="Theme" id="Theme_2qxrw"]
+default_font = ExtResource("2_56qy7")
+
+[sub_resource type="Theme" id="Theme_w0ksl"]
+default_font = ExtResource("2_56qy7")
+
+[node name="TBA mode test" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Paperfeel512" type="Sprite2D" parent="CanvasLayer"]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(342, -159)
+scale = Vector2(3, 3)
+texture = ExtResource("1_roquw")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+texture_filter = 1
+texture_repeat = 1
+offset_right = 2240.0
+offset_bottom = 201.0
+scale = Vector2(0.51, 0.51)
+theme = SubResource("Theme_ydykb")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0wwtn")
+text = "qwertyuiop[]\\aasdfghjkl;'zxcvbnm,./
+QWERTYUIOP{}|ASDFGHJKL:\"ZXCVBNM<>?
+1234567890-=!@#$%^&*()_+"
+script = ExtResource("2_m52fd")
+
+[node name="StartVagabond" type="Button" parent="CanvasLayer"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -69.0
+offset_top = -32.0
+offset_right = 69.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Start (Vagabond)"
+
+[node name="StartKnight" type="Button" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -55.5
+offset_top = -64.0
+offset_right = 55.5
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Start (Knight)"
+
+[node name="StartAcrobat" type="Button" parent="CanvasLayer"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.5
+offset_top = -96.0
+offset_right = 60.5
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Start (Acrobat)"
+
+[node name="Label2" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -92.0
+offset_right = 310.0
+offset_bottom = 106.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_2qxrw")
+text = "Adventures
+in
+Greyfoot"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -131.0
+offset_right = 991.0
+offset_bottom = -67.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.36, 0.36)
+theme = SubResource("Theme_w0ksl")
+text = "V 0.0.2-a (saveload)"
+
+[node name="setvar" type="Button" parent="CanvasLayer"]
+offset_left = 915.0
+offset_top = 251.0
+offset_right = 1079.0
+offset_bottom = 282.0
+text = "set experience to 25"
+script = ExtResource("4_k3bfs")
+
+[node name="savevar" type="Button" parent="CanvasLayer"]
+offset_left = 929.0
+offset_top = 194.0
+offset_right = 1062.0
+offset_bottom = 225.0
+text = "save experience
+"
+script = ExtResource("5_xmqg4")
+
+[node name="loadvar" type="Button" parent="CanvasLayer"]
+offset_left = 940.0
+offset_top = 369.0
+offset_right = 1071.0
+offset_bottom = 400.0
+text = "load experience
+"
+script = ExtResource("6_ijlkx")
+
+[node name="setvar2" type="Button" parent="CanvasLayer"]
+offset_left = 919.0
+offset_top = 306.0
+offset_right = 1083.0
+offset_bottom = 337.0
+text = "set experience to 0
+"
+script = ExtResource("7_5hpgo")
+
+[node name="check var" type="Button" parent="CanvasLayer"]
+offset_left = 849.0
+offset_top = 440.0
+offset_right = 995.0
+offset_bottom = 471.0
+text = "check experience "
+script = ExtResource("8_a8u56")
+
+[connection signal="pressed" from="CanvasLayer/StartVagabond" to="CanvasLayer/Label" method="_on_start_vagabond_pressed"]
+[connection signal="pressed" from="CanvasLayer/StartKnight" to="CanvasLayer/Label" method="_on_start_knight_pressed"]
+[connection signal="pressed" from="CanvasLayer/StartAcrobat" to="CanvasLayer/Label" method="_on_start_acrobat_pressed"]

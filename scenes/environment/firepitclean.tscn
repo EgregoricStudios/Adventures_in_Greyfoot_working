@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://ddcpomp753g4p"]
+
+[ext_resource type="Shape3D" uid="uid://cnrvh4af02c5f" path="res://models/environment/firepit.shape" id="1_4i6ti"]
+[ext_resource type="Texture2D" uid="uid://bar84h0xwxk5w" path="res://textures/environment/stoneraw.jpg" id="2_0nx83"]
+[ext_resource type="ArrayMesh" uid="uid://cxbxbyux6wmam" path="res://models/environment/firepit.mesh" id="3_y06py"]
+[ext_resource type="Texture2D" uid="uid://dtwb8o65l1rdg" path="res://textures/environment/dirtsquareroom.png" id="4_lwxbi"]
+[ext_resource type="Texture2D" uid="uid://dd1sy15lteor7" path="res://textures/environment/metall.jpg" id="5_oeewh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p75va"]
+albedo_color = Color(0.699041, 0.663669, 0.684185, 1)
+albedo_texture = ExtResource("2_0nx83")
+uv1_scale = Vector3(0.065, 0.065, 0.065)
+uv1_offset = Vector3(0.475, 1.215, -0.115)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.295322
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pck7t"]
+albedo_color = Color(0.408329, 0.408329, 0.408329, 1)
+albedo_texture = ExtResource("2_0nx83")
+uv1_scale = Vector3(0.065, 0.065, 0.065)
+uv1_offset = Vector3(0.475, 1.215, -0.115)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.295322
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvkno"]
+albedo_texture = ExtResource("5_oeewh")
+uv1_scale = Vector3(0.514, 0.629, 3.296)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_7rffl"]
+
+[node name="FIREPITLIT" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.5, 0)
+shape = ExtResource("1_4i6ti")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+material_override = SubResource("StandardMaterial3D_p75va")
+mesh = ExtResource("3_y06py")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="CollisionShape3D"]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0.0144348)
+material_override = SubResource("StandardMaterial3D_pck7t")
+mesh = ExtResource("3_y06py")
+
+[node name="Node3D" type="Node3D" parent="CollisionShape3D"]
+transform = Transform3D(1.08917e-05, -1, -7.08182e-07, -1, -1.08918e-05, 2.05505e-06, -1.08161e-05, 3.72716e-06, -0.19, -5.63444e-08, 1.68877e-07, 0.175436)
+
+[node name="Sprite3D" type="Sprite3D" parent="CollisionShape3D"]
+transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, 0, -7.90479e-16, 0.18562)
+modulate = Color(0.111197, 0.111197, 0.111197, 1)
+texture = ExtResource("4_lwxbi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0395804, 0, -0.733238, 0, 0.05, 0, 0.0305515, 0, 0.949933, -0.000642881, 1.00413, -0.0105699)
+material_override = SubResource("StandardMaterial3D_bvkno")
+mesh = SubResource("BoxMesh_7rffl")

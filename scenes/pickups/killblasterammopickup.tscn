@@ -1,0 +1,67 @@
+[gd_scene load_steps=7 format=3 uid="uid://y5554oji7r6f"]
+
+[ext_resource type="Script" uid="uid://c1nf7wxjw36pi" path="res://scripts/pickups/killblasterammopickup.gd" id="1_fmqio"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p4ppy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cqvn6"]
+albedo_color = Color(0.959803, 0.84528, 0.637107, 1)
+metallic = 0.6
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hjjhb"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_svei5"]
+albedo_color = Color(0.344426, 0.245592, 0.314647, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3o5jh"]
+top_radius = 0.0
+bottom_radius = 0.1
+height = 0.3
+
+[node name="killblasterammopickup" type="Node3D"]
+transform = Transform3D(0.555, 0, 0, 0, 0.555, 0, 0, 0, 0.555, 0, 0, 0)
+script = ExtResource("1_fmqio")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1.655, 0, 0, 0, 1.655, 0, 0, 0, 1.655, 0, 0.808812, 0)
+shape = SubResource("BoxShape3D_p4ppy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.249649, 0.231808)
+material_override = SubResource("StandardMaterial3D_cqvn6")
+mesh = SubResource("CylinderMesh_hjjhb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.382948, 0)
+material_override = SubResource("StandardMaterial3D_svei5")
+mesh = SubResource("CylinderMesh_3o5jh")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.249649, 0.0316787)
+material_override = SubResource("StandardMaterial3D_cqvn6")
+mesh = SubResource("CylinderMesh_hjjhb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.382948, 0)
+material_override = SubResource("StandardMaterial3D_svei5")
+mesh = SubResource("CylinderMesh_3o5jh")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.249649, -0.154984)
+material_override = SubResource("StandardMaterial3D_cqvn6")
+mesh = SubResource("CylinderMesh_hjjhb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.382948, 0)
+material_override = SubResource("StandardMaterial3D_svei5")
+mesh = SubResource("CylinderMesh_3o5jh")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
